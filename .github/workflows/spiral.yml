@@ -53,7 +53,7 @@ jobs:
       - name: SPIRAL-Änderungen anwenden
         run: |
           if [ -f tools/spiral.b64.0 ]; then
-            cat tools/spiral.b64.* | base64 -d | xz -d > "$RUNNER_TEMP/spiral.patch"
+            for i in $(seq 0 13); do cat "tools/spiral.b64.$i"; done | base64 -d | xz -d > "$RUNNER_TEMP/spiral.patch"
             echo "6740fd5535f4727859b52c875de7cb6b3177eff061fe9abf59499b054702f6b5  $RUNNER_TEMP/spiral.patch" | sha256sum -c -
             git apply --whitespace=nowarn "$RUNNER_TEMP/spiral.patch"
             rm -f tools/spiral.b64.*
