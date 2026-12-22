@@ -1,0 +1,113 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# SPIRAL: baut die Firmware auf Basis von Skiff 2.8, testet sie, legt das Paket in dist/
+# und veröffentlicht die Installer-Seite auf gh-pages.
+name: spiral
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "dist/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: spiral
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: System-Pakete (Raqm für Schrift- und UI-Bilder)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libraqm0 libfribidi0
+
+      - name: Python-Pakete
+        run: pip install Pillow fonttools numpy
+
+      - name: Emscripten (Browser-Emulator und Konverter)
+        run: |
+          git clone --depth 1 https://github.com/emscripten-core/emsdk.git "$RUNNER_TEMP/emsdk"
+          cd "$RUNNER_TEMP/emsdk"
+          ./emsdk install latest
+          ./emsdk activate latest
+          echo "$RUNNER_TEMP/emsdk" >> "$GITHUB_PATH"
+          echo "$RUNNER_TEMP/emsdk/upstream/emscripten" >> "$GITHUB_PATH"
+          echo "EM_CONFIG=$RUNNER_TEMP/emsdk/.emscripten" >> "$GITHUB_ENV"
+
+      - name: SPIRAL-Änderungen anwenden
+        run: |
+          if [ -f tools/spiral.b64.0 ]; then
+            cat tools/spiral.b64.* | base64 -d | xz -d > "$RUNNER_TEMP/spiral.patch"
+            echo "6740fd5535f4727859b52c875de7cb6b3177eff061fe9abf59499b054702f6b5  $RUNNER_TEMP/spiral.patch" | sha256sum -c -
+            git apply --whitespace=nowarn "$RUNNER_TEMP/spiral.patch"
+            rm -f tools/spiral.b64.*
+          fi
+
+      - name: JieLi-Toolchain
+        run: sh tools/get_toolchain.sh "$RUNNER_TEMP/jieli"
+
+      - name: AC79-SDK
+        run: |
+          git clone --depth 1 --branch AC79NN_SDK_V1.2.1_2023-12-13 \
+            https://gitee.com/Jieli-Tech/fw-AC79_AIoT_SDK.git "$RUNNER_TEMP/ac79"
+
+      - name: Firmware bauen (Entwicklung und Release 2.9)
+        env:
+          JIELI_TOOLCHAIN: ${{ runner.temp }}/jieli/toolchain
+          AC79_SDK: ${{ runner.temp }}/ac79
+          PYTHON: python3
+        run: |
+          ./build.sh
+          ./build.sh --release 2.9
+
+      - name: Tests (Host, UI, Web, Browser-Emulator)
+        env:
+          AC79_SDK: ${{ runner.temp }}/ac79
+          PYTHON: python3
+        run: sh tests/run_tests.sh
+
+      - name: Browser-Emulator ohne Vorschau-Markierung
+        run: EMU_PREVIEW=0 sh web/emu/build.sh
+
+      - name: Installer-Seite bauen
+        run: python3 web/make_site.py build/spiral-2.9.fwsc 2.9 site
+
+      - name: Release-Dateien nach dist/
+        run: |
+          rm -rf dist
+          mkdir -p dist
+          cp -r build/release-2.9/. dist/
+          ls -la dist
+
+      - name: Stand ins Repository (Quelltext, Tests, dist/)
+        run: |
+          git config user.name "SPIRAL CI"
+          git config user.email "spiral-ci@users.noreply.github.com"
+          git add -A
+          git commit -m "SPIRAL 2.9: Quelltext, Tests, dist/Paket und Installer-Seite [skip ci]" || true
+          git push origin HEAD:main
+
+      - name: Installer-Seite auf gh-pages veröffentlichen
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site
+          publish_branch: gh-pages
+          force_orphan: true
+          commit_message: "SPIRAL 2.9: Installer-Seite"
