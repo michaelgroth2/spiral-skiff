@@ -58,6 +58,12 @@ jobs:
             git apply --whitespace=nowarn "$RUNNER_TEMP/spiral.patch"
             rm -f tools/spiral.b64.*
           fi
+          if [ -f tools/spiral.fix.b64 ]; then
+            cat tools/spiral.fix.b64 | base64 -d | xz -d > "$RUNNER_TEMP/spiral-fix.patch"
+            echo "4ab2f829f8694b0ad09e9b0198ab299d6c19593cbe16adbd17248fd9934ca3db  $RUNNER_TEMP/spiral-fix.patch" | sha256sum -c -
+            git apply --whitespace=nowarn "$RUNNER_TEMP/spiral-fix.patch"
+            rm -f tools/spiral.fix.b64
+          fi
 
       - name: JieLi-Toolchain
         run: sh tools/get_toolchain.sh "$RUNNER_TEMP/jieli"
