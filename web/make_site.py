@@ -59,7 +59,7 @@ def package(path, version):
     if b"FELUCCA-LOADER-1" not in raw:              # Felucca loader marker: never publish a package with vendor files
         raise SystemExit(f"{path}: no Felucca loader in it; the site ships only fm1pkg_make.py packages "
                          "(a package patched from an official one carries vendor files)")
-    return product, raw, f"skiff-{re.sub(r'[^A-Za-z0-9.-]', '-', version)}{MODELS[model]}.fwsc"
+    return product, raw, f"spiral-{re.sub(r'[^A-Za-z0-9.-]', '-', version)}{MODELS[model]}.fwsc"
 
 
 def main(pkg, version, out, *more):
@@ -88,7 +88,7 @@ def main(pkg, version, out, *more):
     inst, ed, fw = out / "webapp" / "installer", out / "webapp" / "editor", out / "firmware"
     for d in (inst, ed, fw):
         d.mkdir(parents=True, exist_ok=True)
-    for old in fw.glob("skiff-*.fwsc"):          # the current packages only
+    for old in [*fw.glob("skiff-*.fwsc"), *fw.glob("spiral-*.fwsc")]:   # the current packages only
         old.unlink()
     (inst / "index.html").write_text(html, encoding="utf-8")
     for _, data, n in pkgs:
@@ -99,12 +99,12 @@ def main(pkg, version, out, *more):
     for n in names:
         shutil.copy(lic / n, fw / "LICENSES" / n)
     (fw / "LICENSES" / "index.html").write_text(    # the installer links this folder: Pages lists no folders
-        '<!doctype html><meta charset="utf-8"><title>Skiff licences</title><h1>Licence texts</h1><ul>'
+        '<!doctype html><meta charset="utf-8"><title>SPIRAL licences</title><h1>Licence texts</h1><ul>'
         + "".join(f'<li><a href="{n}">{n}</a></li>' for n in names)
         + '</ul><p><a href="../LICENSING.md">LICENSING.md</a> · <a href="../LICENSE">LICENSE (GPL-3.0)</a></p>\n',
         encoding="utf-8")
-    for doc in ("LICENSE", "LICENSING.md"):
-        shutil.copy(HERE.parent / doc, fw / doc)
+    for doc in ("LICENSE", "LICENSING.md", "docs/GUIDE.md"):   # (SPIRAL) GUIDE.md: the German user guide next to the package
+        shutil.copy(HERE.parent / doc, fw / Path(doc).name)
     shutil.copy(HERE / "editor.html", ed / "index.html")
     for f in ("fukiai.ttf", "FUKIAI-LICENSE.txt", "fm1backup.js", "panel.js"):   # ((2.7) panel.js: the Screen tab's panel)
         if (HERE / f).exists():
@@ -130,10 +130,21 @@ def main(pkg, version, out, *more):
                          "(EMU_PREVIEW=0 sh web/emu/build.sh, after the release build)")
     shutil.rmtree(out / "try", ignore_errors=True)
     shutil.copytree(emu, out / "try")
-    (out / "index.html").write_text(
-        '<!doctype html><meta charset="utf-8"><title>Skiff</title>'
-        '<meta http-equiv="refresh" content="0; url=webapp/installer/">'
-        '<a href="webapp/installer/">Skiff installer</a>\n', encoding="utf-8")
+    landing = HERE / "spiral" / "landing.html"      # (SPIRAL) the German start page; the old redirect without it
+    if landing.exists():
+        import hashlib
+        sha = hashlib.sha256(raw).hexdigest()
+        page = (landing.read_text(encoding="utf-8").replace("@VERSION@", version).replace("@PRODUCT@", product)
+                .replace("@PKG@", name).replace("@SHA@", sha[:16] + "\u2026"))
+        (out / "index.html").write_text(page, encoding="utf-8")
+        logo = HERE / "spiral" / "spiral-logo.svg"
+        if logo.exists():
+            shutil.copy(logo, out / "spiral-logo.svg")
+    else:
+        (out / "index.html").write_text(
+            '<!doctype html><meta charset="utf-8"><title>SPIRAL</title>'
+            '<meta http-equiv="refresh" content="0; url=webapp/installer/">'
+            '<a href="webapp/installer/">SPIRAL installer</a>\n', encoding="utf-8")
     print(f"site: {out}: webapp/installer ({len(html)} B), webapp/editor, learn, try, "
           + ", ".join(f"firmware/{n} ({len(d)} B, {p})" for p, d, n in pkgs))
 

@@ -484,8 +484,8 @@ function mockTables() {
        ph.presets.length === 11 && !ph.presets.some((p) => p.name === "RAIN" || p.name === "DRUM KIT"),
        "editor: PHYS models MODAL STRNG MEMB SYMP (no DUST, no DRUM), 11 presets");
     ok(dr.name === "DRUM" && dr.edit.map((d) => d.label).join() === "KIT,PITCH,TONE,DECAY,SNAP,ACCENT,KICK,DRIVE" &&
-       dr.presets.length === 13 && dr.presets[0].name === "DRUM KIT",
-       "editor: DRUM engine 10 (KIT PITCH TONE DECAY SNAP ACCENT KICK DRIVE), DRUM KIT first of 13");
+       dr.presets.length === 15 && dr.presets[0].name === "DRUM KIT",
+       "editor: DRUM engine 10 (KIT PITCH TONE DECAY SNAP ACCENT KICK DRIVE), DRUM KIT first of 15");
   }
   const dj = DESC;
   if (!existsSync(dj)) { console.log("editor: mock tables == firmware (no build/host/desc.json)        skip"); return; }
@@ -2369,8 +2369,8 @@ async function updater() {
      && stockRefusal("SMK-37 Pro_016", stopped(4, "lost")) === null && stockRefusal("Other_016", stopped(4)) === null,
     "installer: (2.0.3, #64) an SMK-37 whose start-up part is not V016's is told so (nothing written), not to replug");
   const pkgPage = readFileSync(join(HERE, "index_pkg.html"), "utf8");   // (#156) m-bootloader's start-up part: neither
-  ok(["stockNeedsV16", "stockNeedsV15"].every((k) => (pkgPage.match(new RegExp(`${k}: "[^"]*M-Flasher[^"]*"`, "g")) || []).length === 2),
-    "installer: (#156) both FM-1 start-up messages, Japanese and English, say to put the stock bootloader back after M-Flasher's m-bootloader");
+  ok(["stockNeedsV16", "stockNeedsV15"].every((k) => (pkgPage.match(new RegExp(`${k}: "[^"]*M-Flasher[^"]*"`, "g")) || []).length === 3),
+    "installer: (#156) both FM-1 start-up messages, Japanese, English and German, say to put the stock bootloader back after M-Flasher's m-bootloader");
 }
 
 await editorMock();

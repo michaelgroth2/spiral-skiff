@@ -1,0 +1,147 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-only
+     Startseite der SPIRAL-Installer-Seite. SPIRAL ist ein Fork von Skiff
+     (https://github.com/illuminus5/skiff, GPL-3.0-only), das auf Felucca von
+     Leo Kuroshita (@kurogedelic) aufbaut. Platzhalter (2.9, felucca_cast_smk.wasm, c709bbbf296c4131…)
+     füllt web/make_site.py. -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPIRAL — Firmware für den M-VAVE FM-1</title>
+<link rel="icon" href="spiral-logo.svg" type="image/svg+xml">
+<style>
+  :root { --bg:#0b0b0c; --panel:#141416; --line:#2a2a2e; --fg:#ececee; --dim:#9a9aa2; --hot:#ff5a1f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Arial,sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:40px 20px 72px; }
+  header { display:flex; gap:16px; align-items:center; margin-bottom:28px; }
+  header img { width:64px; height:64px; }
+  h1 { font-size:26px; margin:0; letter-spacing:.14em; text-transform:uppercase; }
+  header p { margin:2px 0 0; color:var(--dim); font-size:13px; letter-spacing:.08em; text-transform:uppercase; }
+  h2 { font-size:16px; margin:36px 0 10px; letter-spacing:.1em; text-transform:uppercase; color:var(--dim); }
+  p { margin:0 0 12px; }
+  a { color:var(--hot); }
+  ol, ul { padding-left:20px; margin:0 0 12px; }
+  li { margin-bottom:6px; }
+  .panel { background:var(--panel); border:1px solid var(--line); padding:20px; margin:16px 0; }
+  .go { display:inline-block; font:inherit; font-weight:600; background:var(--hot); color:#0b0b0c;
+        border:0; padding:12px 24px; text-decoration:none; letter-spacing:.06em; text-transform:uppercase; }
+  .go.secondary { background:transparent; color:var(--fg); border:1px solid var(--line); margin-left:8px; }
+  table { width:100%; border-collapse:collapse; margin:0 0 12px; font-size:14px; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--dim); font-weight:600; }
+  code { background:#000; padding:1px 5px; border:1px solid var(--line); font-size:13px; }
+  .small { color:var(--dim); font-size:13px; }
+  footer { margin-top:40px; border-top:1px solid var(--line); padding-top:16px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="spiral-logo.svg" alt="SPIRAL Logo">
+    <div>
+      <h1>Spiral</h1>
+      <p>Firmware für den M-VAVE FM-1 · 2.9 · Identity FM-1_729</p>
+    </div>
+  </header>
+
+  <p>SPIRAL baut auf <a href="https://github.com/illuminus5/skiff" target="_blank" rel="noopener">Skiff</a> 2.8 auf:
+  sechs Spuren mit 14 Engines, ein 64-Schritt-Sequencer, Patterns, Songs und eine Live-Ebene.
+  Dazu kommen 16 neue Sounds im Stil von Nine Inch Nails: verzerrte Bässe, harte Leads,
+  dunkle Flächen, eine kaputte Orgel, ein zerschossenes E-Piano und zwei Maschinen-Drumkits.
+  Alle Sounds sind hier erfunden und rein synthetisch. Es stecken keine Aufnahmen der Band darin.</p>
+
+  <div class="panel">
+    <a class="go" href="webapp/installer/">Installer öffnen</a>
+    <a class="go secondary" href="webapp/editor/">Editor</a>
+    <p class="small" style="margin-top:16px">Paket: <code>firmware/felucca_cast_smk.wasm</code> · Prüfsumme:
+      <code>c709bbbf296c4131…</code></p>
+    <p class="small">Der Installer läuft in <strong>Chrome</strong> oder <strong>Edge</strong> und braucht
+    Zugriff auf MIDI. Er zeigt Japanisch, Englisch oder Deutsch, je nach Sprache deines Browsers.</p>
+  </div>
+
+  <h2>Installieren</h2>
+  <ol>
+    <li>Schließe den FM-1 mit einem USB-Datenkabel direkt an den Rechner an (kein Hub).</li>
+    <li>Öffne den <a href="webapp/installer/">Installer</a> in Chrome oder Edge.</li>
+    <li>Drücke <em>Installieren</em> und erlaube den Zugriff auf MIDI.</li>
+    <li>Warte, bis „Fertig“ steht. Der FM-1 startet danach neu.</li>
+  </ol>
+  <p class="small">Kabel und Strom während des Schreibens nicht trennen. Ein unterbrochenes Update
+  setzt der Installer beim nächsten Versuch fort. Vorher deine Musik sichern: Der Installer legt
+  auf Wunsch ein vollständiges Backup an. Ohne Browser: <code>python3 tools/fm1_install.py
+  spiral-2.9.fwsc</code> im Repository (braucht <code>mido</code> und <code>python-rtmidi</code>).</p>
+
+  <h2>Die ersten Minuten</h2>
+  <ol>
+    <li>Einschalten. Auf dem Bildschirm steht <strong>SPIRAL</strong> mit der Version.</li>
+    <li><strong>PLAY</strong> drücken: Der Sequencer startet.</li>
+    <li>Spur mit <strong>ALGORITHM</strong> wählen.</li>
+    <li>Oben <strong>SAVE</strong> tippen, Seite <em>PRESETS</em>. Mit <strong>PRESETS</strong> oder
+      <strong>KNOB 1</strong> den Sound wählen. <strong>KNOB 4, LIST</strong> filtert nach Typ
+      (BASS, LEAD, PAD, KEYS, PLUCK, DRUM, FX). Die SPIRAL-Sounds heißen alle <strong>NIN …</strong>.</li>
+    <li><strong>HOME</strong> zeigt die wichtigsten Regler der Spur. <strong>HOME</strong> gedrückt halten
+      zeigt, was jeder Knopf und jede Taste macht.</li>
+    <li>Tempo: <strong>GLO</strong> halten und an <strong>SELECT</strong> drehen.</li>
+  </ol>
+  <p>Die ganze Anleitung steht in der <a href="https://github.com/michaelgroth2/spiral-skiff/blob/main/docs/GUIDE.md">Benutzerführung</a>.
+  Alle Funktionen der Basis stehen in <a href="https://github.com/illuminus5/skiff/blob/main/README.md">Skiffs README</a> (englisch).
+  Skiff im Browser ausprobieren: <a href="try/">try/</a>. Die englische Lernseite mit Videos: <a href="learn/">learn/</a>.</p>
+
+  <h2>Die NIN-Sounds</h2>
+  <table>
+    <tr><th>Sound</th><th>Engine</th><th>Was er ist</th></tr>
+    <tr><td>NIN RUST</td><td>ANALOG</td><td>Fetter Sägezahn-Bass mit Fuzz und Filter</td></tr>
+    <tr><td>NIN PIG</td><td>ANALOG</td><td>Harter Sync-Lead mit Wavefolder</td></tr>
+    <tr><td>NIN GHOST</td><td>ANALOG</td><td>Dunkle, langsam schwellende Fläche</td></tr>
+    <tr><td>NIN WRECK</td><td>ANALOG</td><td>Verstimmter Sägezahn-Lead mit Hall</td></tr>
+    <tr><td>NIN CLOSER</td><td>FM6</td><td>Trockener FM-Bass mit Fuzz</td></tr>
+    <tr><td>NIN DIRGE</td><td>FM6</td><td>Tiefer, dunkler FM-Pad</td></tr>
+    <tr><td>NIN TINE</td><td>FM6</td><td>Bruchstückhaftes E-Piano mit Crush</td></tr>
+    <tr><td>NIN ORGAN</td><td>WHEEL</td><td>Verzerrte Zugregister-Orgel</td></tr>
+    <tr><td>NIN RIFF</td><td>TRIO</td><td>Gitarrenartiger Lead mit Wavefolder</td></tr>
+    <tr><td>NIN STATIC</td><td>LOFI</td><td>Bitzerfressener Chip-Lead</td></tr>
+    <tr><td>NIN STEAM</td><td>NOISE</td><td>Metallisches Zischen und Dampf</td></tr>
+    <tr><td>NIN GRIND</td><td>NOISE</td><td>Raue Maschinen-Störung mit Fuzz</td></tr>
+    <tr><td>NIN KIT</td><td>DRUM</td><td>Harte, trockene Industrial-Drums</td></tr>
+    <tr><td>NIN TRASH</td><td>DRUM</td><td>Verzerrter Lo-Fi-Trash-Kit</td></tr>
+    <tr><td>NIN CLANK</td><td>DRUM-X</td><td>Klappernde FM-Metall-Percussion</td></tr>
+    <tr><td>NIN SLAG</td><td>DRUM-X</td><td>Glitchiger, gefalteter Kit</td></tr>
+  </table>
+  <p>Die Presets sind Startpunkte. Dreh an den Reglern und speichere dein Ergebnis mit
+  <strong>SAVE</strong> › USER in einem der 32 eigenen Plätze. Ein Sound gehört immer zu einer Spur;
+  <strong>DIST</strong>-Typ und Ton werden mit dem Preset geladen.</p>
+
+  <h2>Zurück zur Werksfirmware</h2>
+  <p>Im <a href="webapp/installer/">Installer</a> unter „Zurück zur offiziellen Firmware“ die
+  unveränderte Datei von <a href="https://www.m-vave.com/download" target="_blank" rel="noopener">M-VAVE</a>
+  wählen (V15 oder V16). Der Installer sichert vorher deine SPIRAL-Musik. SPIRAL-Projekte lassen sich
+  in der Werksfirmware nicht öffnen; zum Zurückholen SPIRAL neu installieren und das Backup im Editor
+  wiederherstellen.</p>
+
+  <h2>Wenn etwas schiefgeht</h2>
+  <ul>
+    <li><strong>FM-1 nicht gefunden:</strong> Datenkabel prüfen, andere MIDI-Programme schließen.</li>
+    <li><strong>Schreiben abgebrochen:</strong> Kabel neu einstecken und noch einmal installieren.
+      Das Gerät bleibt im Schreibmodus und macht weiter.</li>
+    <li><strong>Gerät startet nicht:</strong> Beim Einschalten <strong>OCT−</strong> und
+      <strong>OCT+</strong> halten führt in die Kalibrierung; zur Rettung braucht man den
+      <a href="https://github.com/kurogedelic/FM-1-transporter" target="_blank" rel="noopener">FM-1-transporter</a>.
+      Mit dem Installer die Werksfirmware einspielen.</li>
+  </ul>
+
+  <footer class="small">
+    <p>SPIRAL ist ein Fork von <a href="https://github.com/illuminus5/skiff" target="_blank" rel="noopener">Skiff</a>
+    2.8 von illuminus5, das auf <a href="https://github.com/hugelton/Felucca" target="_blank" rel="noopener">Felucca</a>
+    von Leo Kuroshita (@kurogedelic), Hügelton Instruments, aufbaut. Lizenz: GPL-3.0-only, keine Gewähr.
+    Der Quelltext liegt im <a href="https://github.com/michaelgroth2/spiral-skiff">Repository</a>; die
+    Lizenztexte der Bausteine (Apache-2.0, MIT, OFL, CC0) liegen unter <a href="firmware/LICENSES/">firmware/LICENSES/</a>.</p>
+    <p>Der Name „Nine Inch Nails“ steht nur für die Klangidee; dieses Projekt hängt nicht mit der Band
+    zusammen. „M-VAVE“, „FM-1“ und „SMK-37“ sind Marken ihrer Inhaber. Installation auf eigene Gefahr:
+    Ein Firmware-Wechsel kann das Gerät unbrauchbar machen.</p>
+  </footer>
+</main>
+</body>
+</html>

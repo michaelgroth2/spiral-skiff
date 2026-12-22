@@ -402,6 +402,10 @@ static const preset_t FM6_PRESETS[] = {
     /* (Skiff phase 9) more for every engine: basses, kits */
     {"PICK BASS", {0, 2, 12, 0, 16, 2, 0, 7}, {0, 0, 127, 0}, 0, 1, FX(0, 0, 5, 10), TAG(PT_BASS)},
     {"GROWL BASS", {0, 5, 8, 0, 20, 0, 8, 3}, {0, 0, 127, 0}, 20, 1, FX(30, 0, 5, 5), MORE({P_LD_FLT, 36}, {P_LRATE, 80}, {P_DTYPE, 2}), TAG(PT_BASS)},
+    /* (SPIRAL) the Nine Inch Nails sounds: invented here, fully synthetic, no samples */
+    {"NIN CLOSER", {0, 5, 6, -2, 10, 0, 2, 2}, {0, 0, 127, 0}, 0, 1, FX(46, 0, 10, 8), MORE({P_DTYPE, 4}, {P_DTONE, -18}, {P_LD_FLT, 30}, {P_LRATE, 78}), TAG(PT_BASS)},
+    {"NIN DIRGE", {0, 3, -8, -3, -10, 0, 34, 4}, {48, 70, 127, 90}, 0, 0, FX(0, 55, 25, 90), MORE({P_LD_FLT, 22}, {P_LRATE, 18}, {P_LD_PIT, 6}, {P_LFADE, 90}), TAG(PT_PAD)},
+    {"NIN TINE", {0, 4, 6, 0, -4, 2, 8, 0}, {0, 78, 60, 42}, 0, 0, FX(42, 28, 28, 42), MORE({P_DTYPE, 3}, {P_DTONE, -12}), TAG(PT_KEYS)},
 };
 
 static const engine_t ENG_FM6 = {

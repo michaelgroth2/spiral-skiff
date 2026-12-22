@@ -272,6 +272,9 @@ static const preset_t NOISE_PRESETS[] = {
     {"PLASMA", {NZ_META, 0, 90, 90, 100, 40, 80, 0}, {60, 90, 110, 90}, 0, 0, FX(0, 30, 30, 80), MORE({P_LRATE, 56}, {P_LD_FLT, 18}), TAG(PT_FX)},
     /* (Skiff phase 9) more for every engine: basses, kits */
     {"OCEAN", {NZ_ANLG, 50, 60, 20, 0, 0, 40, 0}, {100, 90, 120, 110}, 0, 0, FX(0, 30, 10, 90), MORE({P_LRATE, 20}, {P_LD_FLT, 40}, {P_LWAVE, 1}), TAG(PT_FX)},
+    /* (SPIRAL) the Nine Inch Nails sounds: invented here, fully synthetic, no samples */
+    {"NIN STEAM", {NZ_META, 20, 110, 80, 100, 40, 70, 0}, {0, 80, 40, 70}, 8, 0, FX(35, 20, 20, 45), MORE({P_DTYPE, 2}, {P_LRATE, 64}, {P_LD_FLT, 20}), TAG(PT_FX)},
+    {"NIN GRIND", {NZ_LFSR, 30, 100, 100, 127, 70, 0, 70}, {0, 85, 60, 55}, 0, 0, FX(50, 15, 10, 30), MORE({P_DTYPE, 4}, {P_DTONE, -8}, {P_LRATE, 70}), TAG(PT_FX)},
 };
 
 static const engine_t ENG_NOISE = {

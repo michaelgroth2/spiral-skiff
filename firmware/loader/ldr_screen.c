@@ -62,7 +62,7 @@ static void ldr_screen(void)
 {
     lcd_init();                                     /* (the panel cleared, on) */
     ldr_text(70, 3, LDR_TITLE, "UPDATE MODE");
-    ldr_lines("WAITING FOR THE", "SKIFF INSTALLER", "KEEP USB CONNECTED");   /* (an install on its way, or one cut
+    ldr_lines("WAITING FOR THE", "SPIRAL INSTALLER", "KEEP USB CONNECTED");   /* (an install on its way, or one cut
                                                                               * off: words for both, no alarm) */
     lcd_sync();
 }
@@ -85,7 +85,7 @@ static void ldr_bar(uint32_t done, uint32_t total)
 }
 static void ldr_failed(void)                        /* a session that wrote nothing or stopped: the way out */
 {
-    ldr_lines("UPDATE FAILED", "INSTALL AGAIN WITH", "THE SKIFF INSTALLER");
+    ldr_lines("UPDATE FAILED", "INSTALL AGAIN WITH", "THE SPIRAL INSTALLER");
     lcd_fill(LDR_BAR_X, LDR_BAR_Y, LDR_BAR_W, 8, 0);
     lcd_sync();
     ldr_writing = 0;

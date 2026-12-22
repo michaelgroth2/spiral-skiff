@@ -206,6 +206,11 @@ static const preset_t ANALOG_PRESETS[] = {
     /* (1.3) WAVE SYNC: the envelope sweeps the synced saw (ENV DEST SHAPE); SUB: a saw on its square an octave down */
     {"HARD SYNC", {5, 36, 96, 0, 88, 24, 12, 64}, {2, 70, 96, 40}, 16, 1, FX(0, 15, 40, 30), MORE({P_ED_SHP, 44}, {P_GLIDE, 20}), TAG(PT_LEAD)},
     {"SUB SAW", {6, 0, 80, 0, 70, 22, 6, 64}, {0, 60, 110, 22}, 20, 1, FX(0, 0, 5, 10), TAG(PT_BASS)},
+    /* (SPIRAL) the Nine Inch Nails sounds: invented here, fully synthetic, no samples */
+    {"NIN RUST", {0, 8, 78, 0, 46, 42, 92, 36}, {0, 62, 64, 26}, 30, 1, FX(58, 0, 6, 10), MORE({P_DTYPE, 4}, {P_DTONE, -10}, {P_GLIDE, 10}, {P_LD_FLT, 14}), TAG(PT_BASS)},
+    {"NIN PIG", {5, 50, 112, 0, 84, 34, 54, 64}, {2, 58, 96, 32}, 22, 1, FX(72, 8, 28, 18), MORE({P_DTYPE, 2}, {P_DTONE, -6}, {P_GLIDE, 16}, {P_LD_FLT, 20}), TAG(PT_LEAD)},
+    {"NIN GHOST", {4, 10, 52, 6, 42, 16, 6, 44}, {58, 86, 112, 98}, -12, 0, FX(0, 52, 24, 88), MORE({P_LWAVE, 1}, {P_LRATE, 26}, {P_LD_FLT, 10}), TAG(PT_PAD)},
+    {"NIN WRECK", {0, 24, 64, 0, 88, 24, 38, 64}, {5, 72, 110, 52}, -6, 0, FX(42, 26, 46, 34), MORE({P_DTYPE, 1}, {P_LRATE, 74}, {P_LFADE, 82}, {P_LD_FLT, 12}), TAG(PT_LEAD)},
 };
 
 static const engine_t ENG_ANALOG = {

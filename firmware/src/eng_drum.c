@@ -483,6 +483,9 @@ static const preset_t DRUM_PRESETS[] = {
     {"DEEP DRUMS", {DK_DEEP, 64, 64, 64, 64, 100, 0, 0}, {0, 100, 127, 100}, 0, 0, FX(0, 0, 0, 28), TAG(PT_DRUM)},
     {"SNAP KIT", {DK_TIGHT, 64, 64, 56, 64, 100, 0, 16}, {0, 100, 127, 100}, 0, 0, FX(0, 0, 0, 8), TAG(PT_DRUM)},
     {"PERC KIT", {DK_PERC, 64, 64, 64, 64, 100, 0, 0}, {0, 100, 127, 100}, 0, 0, FX(0, 0, 0, 24), TAG(PT_DRUM)},
+    /* (SPIRAL) the Nine Inch Nails sounds: invented here, fully synthetic, no samples */
+    {"NIN KIT", {DK_80, 56, 84, 70, 90, 118, 0, 80}, {0, 100, 127, 100}, 0, 0, FX(38, 0, 10, 30), MORE({P_DTYPE, 1}, {P_DTONE, -8}), TAG(PT_DRUM)},
+    {"NIN TRASH", {DK_10, 46, 34, 64, 54, 112, 0, 96}, {0, 100, 127, 100}, 0, 0, FX(58, 0, 0, 34), MORE({P_DTYPE, 3}, {P_DTONE, -16}), TAG(PT_DRUM)},
 };
 
 static const engine_t ENG_DRUM = {

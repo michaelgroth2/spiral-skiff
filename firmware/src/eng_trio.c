@@ -356,6 +356,8 @@ static const preset_t TRIO_PRESETS[] = {
     {"COLLIDER", {13, 0, 23, 9, 2, 60, 50, 64}, {0, 70, 0, 55}, 0, 0, FX(8, 10, 50, 50), MORE({P_ED_PIT, 36}), TAG(PT_FX)},
     /* (Skiff phase 9) more for every engine: basses, kits */
     {"DIRTY BASS", {1, -12, 0, 8, 1, 62, 85, 30}, {0, 50, 50, 20}, 35, 1, FX(72, 0, 5, 5), MORE({P_DTYPE, 1}, {P_DTONE, -10}), TAG(PT_BASS)},
+    /* (SPIRAL) the Nine Inch Nails sounds: invented here, fully synthetic, no samples */
+    {"NIN RIFF", {9, 7, 0, 4, 0, 86, 28, 64}, {3, 70, 100, 46}, 14, 1, FX(48, 12, 36, 28), MORE({P_DTYPE, 2}, {P_DTONE, -8}, {P_GLIDE, 12}), TAG(PT_LEAD)},
 };
 
 static const engine_t ENG_TRIO = {

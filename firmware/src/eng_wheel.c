@@ -277,6 +277,8 @@ static const preset_t WHEEL_PRESETS[] = {
     /* (Skiff phase 9) more for every engine: basses, kits */
     {"PEDAL BASS", {14, 4, 0, -4, 0, 20, 10, 0}, {0, 64, 127, 30}, 0, 1, FX(0, 0, 0, 15), TAG(PT_BASS)},
     {"CLARINET", {9, 0, 2, -5, 0, 0, 14, 1}, {24, 64, 120, 45}, 0, 1, FX(0, 20, 15, 40), MORE({P_LD_PIT, 8}, {P_LRATE, 89}, {P_LFADE, 70}), TAG(PT_LEAD)},
+    /* (SPIRAL) the Nine Inch Nails sounds: invented here, fully synthetic, no samples */
+    {"NIN ORGAN", {7, 0, 0, 0, 0, 70, 110, 2}, {0, 64, 127, 35}, 0, 0, FX(52, 10, 10, 45), MORE({P_DTYPE, 4}, {P_DTONE, -14}), TAG(PT_KEYS)},
 };
 
 static const engine_t ENG_WHEEL = {

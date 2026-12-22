@@ -216,6 +216,8 @@ static const preset_t LOFI_PRESETS[] = {
     /* (Skiff phase 9) more for every engine: basses, kits */
     {"TRI BASS", {0, 1, 64, 0, 0, 0, 0, 100}, {0, 60, 90, 20}, 0, 1, FX(0, 0, 5, 5), TAG(PT_BASS)},
     {"CHIP BELL", {2, 0, 20, 0, 30, 0, 0, 110}, {0, 70, 0, 50}, 0, 0, FX(0, 0, 40, 40), TAG(PT_PLUCK)},
+    /* (SPIRAL) the Nine Inch Nails sounds: invented here, fully synthetic, no samples */
+    {"NIN STATIC", {4, 0, 40, 60, 20, 10, 0, 55}, {0, 62, 96, 34}, 0, 1, FX(40, 0, 28, 26), MORE({P_DTYPE, 3}, {P_DTONE, -10}), TAG(PT_LEAD)},
 };
 
 static const engine_t ENG_LOFI = {
